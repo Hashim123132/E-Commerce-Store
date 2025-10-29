@@ -4,6 +4,7 @@ import { Card, CollapsibleSection, ProductGallery, SizePicker } from "@/componen
 import { Heart, ShoppingBag, Star } from "lucide-react";
 import ColorSwatches from "@/components/ColorSwatches";
 import { getProduct, getProductReviews, getRecommendedProducts, type Review, type RecommendedProduct } from "@/lib/actions/product";
+import AddToCartButton from "@/components/AddToCartButton"; // ✅ at the top
 
 type GalleryVariant = { color: string; images: string[] };
 
@@ -183,10 +184,16 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           <SizePicker />
 
           <div className="flex flex-col gap-3">
-            <button className="flex items-center justify-center gap-2 rounded-full bg-dark-900 px-6 py-4 text-body-medium text-light-100 transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[--color-dark-500]">
-              <ShoppingBag className="h-5 w-5" />
-              Add to Bag
-            </button>
+          
+          <AddToCartButton
+            id={product.id}
+            name={product.name}
+            price={Number(defaultVariant?.price) ?? 0}
+            image={images.find((img) => img.isPrimary)?.url ?? "/shoes/shoe-1.jpg"}
+            size={defaultVariant?.size?.name ?? null}
+            color={defaultVariant?.color?.name ?? null}
+          />
+            
             <button className="flex items-center justify-center gap-2 rounded-full border border-light-300 px-6 py-4 text-body-medium text-dark-900 transition hover:border-dark-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[--color-dark-500]">
               <Heart className="h-5 w-5" />
               Favorite

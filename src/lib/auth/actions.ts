@@ -111,7 +111,7 @@ export async function getCurrentUser() {
       headers: await headers()
     })
 
-    return session?.user ?? null;
+    return session?.user ?? null; 
   } catch (e) {
     console.log(e);
     return null;

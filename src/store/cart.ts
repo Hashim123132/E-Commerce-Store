@@ -1,12 +1,14 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-interface CartItem {
+export interface CartItem {
   id: string;
   name: string;
-  price: number;
+  price: number ;
+  image: string;
+  size?: string;
+  color?: string;
   quantity: number;
-  image?: string;
 }
 
 interface CartState {
@@ -24,10 +26,12 @@ export const useCartStore = create<CartState>()(
     (set, get) => ({
       items: [],
       total: 0,
-      addItem: (item) => {
+    addItem: (item) => {
         const items = get().items;
+        const price = item.price ?? 0; // ensure price is a number
+
         const existingItem = items.find((i) => i.id === item.id);
-        
+
         if (existingItem) {
           set({
             items: items.map((i) =>
@@ -36,13 +40,16 @@ export const useCartStore = create<CartState>()(
           });
         } else {
           set({
-            items: [...items, { ...item, quantity: 1 }],
+            items: [...items, { ...item, price, quantity: 1 }],
           });
         }
-        
-        // Update total
+
+        // Always recalc total safely
         const newItems = get().items;
-        const total = newItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        const total = newItems.reduce(
+          (sum, item) => sum + (item.price ?? 0) * item.quantity,
+          0
+        );
         set({ total });
       },
       removeItem: (id) => {

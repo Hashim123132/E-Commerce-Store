@@ -57,6 +57,7 @@ async function seed() {
       const exists = await db.select().from(colors).where(eq(colors.slug, row.slug)).limit(1);
       if (!exists.length) await db.insert(colors).values(row);
     }
+    
 
     const sizeRows = [
       { name: '7', slug: '7', sortOrder: 0 },
